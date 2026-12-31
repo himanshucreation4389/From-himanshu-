@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0b24">
+  <title>A Little Surprise Just For You ✨</title>
+  <meta name="description" content="A New Year 2027 surprise, handmade with love by Himanshu.">
+  <!-- Link preview when shared on WhatsApp and elsewhere -->
+  <meta property="og:title" content="A Little Surprise Just For You ✨">
+  <meta property="og:description" content="Open it. It was made to make you smile. 🎁">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <!-- Background sky (stars, particles, hearts) and top effects layer (fireworks, confetti) -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- Exploration progress -->
+  <div class="progress" id="progress" hidden>
+    <div class="progress-bar" id="progressBar"></div>
+    <span class="progress-label" id="progressLabel">0% explored</span>
+  </div>
+
+  <!-- Music control: music only starts when this is pressed -->
+  <button type="button" class="music" id="musicBtn" aria-pressed="false" aria-label="Play background music">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span id="musicText">Play music</span>
+  </button>
+
+  <!-- 1. Welcome -->
+  <section class="screen welcome" id="welcome">
+    <div class="moon" aria-hidden="true"></div>
+    <div class="glass welcome-card">
+      <p class="kicker">Someone made something for you</p>
+      <h1>A Little Surprise Just For You ✨</h1>
+      <p class="soft">Before it opens, it needs to know who it’s for.</p>
+      <form id="nameForm" novalidate>
+        <label for="nameInput" class="sr-only">Your name</label>
+        <input id="nameInput" type="text" maxlength="30" placeholder="Type your name" autocomplete="off" autocapitalize="words" enterkeyhint="go" aria-describedby="nameError">
+        <p class="error" id="nameError" role="alert"></p>
+        <button type="submit" class="btn btn-glow">Open My Surprise 🎁</button>
+      </form>
+      <p class="whisper">Your name stays on your screen. It is never saved or sent anywhere.</p>
+    </div>
+  </section>
+
+  <main id="journey" hidden>
+
+    <!-- 2. Personal greeting -->
+    <section class="screen" id="greeting">
+      <h2 class="hero-title reveal" tabindex="-1" id="greetTitle">Hey <span class="name"></span>! ❤️</h2>
+      <p class="lead words" id="greetText">Out of all the people in this world, this little corner of the internet was made to bring a smile to YOUR face.</p>
+      <figure class="starname reveal">
+        <canvas id="starName" role="img" aria-label="Your name written in golden stars"></canvas>
+        <figcaption>Your name, written in tonight’s stars. Tap to write it again.</figcaption>
+      </figure>
+      <a class="btn btn-ghost" href="#wishes">Keep going ↓</a>
+    </section>
+
+    <!-- 3. Wishes -->
+    <section class="screen" id="wishes">
+      <header class="reveal">
+        <p class="kicker">Picked out one by one</p>
+        <h2>Eight wishes for you, <span class="name"></span></h2>
+        <p class="soft">Tap a card to catch its sparkle.</p>
+      </header>
+      <ul class="cards" id="cards">
+        <li class="reveal"><button type="button" class="glass card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.4 2.5 4 2.5 4-2.5 4-2.5M9 9.5h.01M15 9.5h.01"/></svg>
+          <strong>Happiness</strong><span>May your days be filled with laughter and unforgettable moments.</span></button></li>
+        <li class="reveal"><button type="button" class="glass card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8M10 17h4v3h-4z"/></svg>
+          <strong>Success</strong><span>May your hard work turn into achievements beyond your expectations.</span></button></li>
+        <li class="reveal"><button type="button" class="glass card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15ZM5 19c3-5 6-8 10-10"/></svg>
+          <strong>Health</strong><span>May you enjoy strength, peace and good health.</span></button></li>
+        <li class="reveal"><button type="button" class="glass card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.5 14.8 3.5 8.8A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.5 2.4C20.5 14.8 12 20 12 20Z"/></svg>
+          <strong>Love</strong><span>May you always be surrounded by people who genuinely care.</span></button></li>
+        <li class="reveal"><button type="button" class="glass card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A8 8 0 0 1 9.5 5 8 8 0 1 0 19 14.5ZM17 3v5M14.500 5.500h5"/></svg>
+          <strong>Dreams</strong><span>May you find the courage to chase every dream.</span></button></li>
+        <li class="reveal"><button type="button" class="glass card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.700l-5.5 3 1.2-6.100-4.500-4.2 6.100-.8L12 3Z"/></svg>
+          <strong>Confidence</strong><span>Never underestimate how amazing you can become.</span></button></li>
+        <li class="reveal"><button type="button" class="glass card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6 3 9 0s6-3 9 0M3 15c3-3 6 3 9 0s6-3 9 0"/></svg>
+          <strong>Peace</strong><span>May your mind be calm and your heart always feel light.</span></button></li>
+        <li class="reveal"><button type="button" class="glass card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.500-2 5-5 2 2-5 5-2Z"/></svg>
+          <strong>Adventures</strong><span>May 2027 bring exciting experiences and beautiful memories.</span></button></li>
+      </ul>
+      <a class="btn btn-ghost" href="#reminder">One more thing ↓</a>
+    </section>
+
+    <!-- 4. Reminder -->
+    <section class="screen" id="reminder">
+      <div class="halo" aria-hidden="true"></div>
+      <p class="kicker reveal">Pause for a second, <span class="name"></span></p>
+      <h2 class="reveal">Hey, one thing I want you to remember...</h2>
+      <p class="lead words">You don't need to be perfect. You don't need to have everything figured out. Take your time, make mistakes, learn, grow and keep smiling. You deserve all the beautiful things life has to offer.</p>
+      <a class="btn btn-ghost reveal" href="#friendship">There’s a note for you ↓</a>
+    </section>
+
+    <!-- 5. Friendship note -->
+    <section class="screen" id="friendship">
+      <article class="letter reveal">
+        <div class="seal" aria-hidden="true">H</div>
+        <p class="salute">Dear <span class="name"></span>,</p>
+        <p class="note">Maybe I don't say it often, but I'm genuinely glad that you're a part of this journey called life. Thank you for being YOU. I hope this year gives you countless reasons to smile.</p>
+        <p class="sign">Himanshu</p>
+      </article>
+      <a class="btn btn-ghost reveal" href="#celebration">Now, let’s celebrate ↓</a>
+    </section>
+
+    <!-- 6. Celebration -->
+    <section class="screen" id="celebration">
+      <p class="year reveal" aria-hidden="true">2027</p>
+      <h2 class="reveal shout">HAPPY NEW YEAR 2027, <span class="name upper"></span>! 🥳❤️</h2>
+      <p class="lead reveal">May this year be your happiest chapter yet!</p>
+      <p class="countdown reveal" id="countdown"></p>
+      <button type="button" class="btn btn-glow reveal" id="celebrateBtn">Light up the sky 🎆</button>
+      <a class="btn btn-ghost reveal" href="#final">Before you leave ↓</a>
+    </section>
+
+    <!-- 7. Final surprise -->
+    <section class="screen" id="final">
+      <div class="glass final-card reveal">
+        <h2>One last wish before you leave...</h2>
+        <p class="lead">Never stop believing in yourself. Your story is still being written, and I genuinely hope the next chapters are beautiful.</p>
+        <p class="signature">With lots of good wishes,<br><em>Himanshu ❤️</em></p>
+        <button type="button" class="btn btn-glow" id="smileBtn">Send a Smile 😊</button>
+        <p class="smile-msg" id="smileMsg" role="status"></p>
+      </div>
+      <footer>Handmade by Himanshu, for <span class="name"></span>.</footer>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">Please turn on JavaScript to open your surprise 🎁</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
